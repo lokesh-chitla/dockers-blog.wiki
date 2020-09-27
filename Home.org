@@ -1,0 +1,28 @@
+*Introduction :*
+
+Dockers is nice technology to explore. I will try to provide all my study and research information in this dockers-blog wiki page. 
+Most of the data in this page I learnt from https://docs.docker.com/ page. 
+
+*Yes, size matters*
+
+I think when it comes to flexibility size matters to some extent. Containers basic sizes understanding table can refer below. 
+
+/Scenario	                        Version (@ Dockerfile)    Size (around)/
+
+Ubuntu OS	                        (FROM ubuntu:18.04)	   65 Mb
+
+Ubuntu OS + tomcat	                (FROM ubuntu:18.04
+                                        FROM tomcat:8.0-alpine)	   150 Mb
+
+Ubuntu OS + tomcat + Corretto	        (FROM ubuntu:18.04
+                                        FROM tomcat:8.0-alpine
+                                        FROM amazoncorretto:8)	   350 Mb
+
+Ubuntu OS + tomcat + Corretto + httpd	(FROM ubuntu:18.04
+                                        FROM tomcat:8.0-alpine
+                                        FROM amazoncorretto:8
+                                        FROM httpd:2.4)	           500 Mb
+
+
+
+
