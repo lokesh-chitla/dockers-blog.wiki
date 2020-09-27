@@ -9,20 +9,157 @@ I think when it comes to flexibility size matters to some extent. Containers bas
 
 /Scenario	                        Version (@ Dockerfile)    Size (around)/
 
-Ubuntu OS	                        (FROM ubuntu:18.04)	   65 Mb
+1. Ubuntu OS	                        (FROM ubuntu:18.04)	   65 Mb
 
-Ubuntu OS + tomcat	                (FROM ubuntu:18.04
+1. Ubuntu OS + tomcat	                (FROM ubuntu:18.04
                                         FROM tomcat:8.0-alpine)	   150 Mb
 
-Ubuntu OS + tomcat + Corretto	        (FROM ubuntu:18.04
+1. Ubuntu OS + tomcat + Corretto	        (FROM ubuntu:18.04
                                         FROM tomcat:8.0-alpine
                                         FROM amazoncorretto:8)	   350 Mb
 
-Ubuntu OS + tomcat + Corretto + httpd	(FROM ubuntu:18.04
+1. Ubuntu OS + tomcat + Corretto + httpd	(FROM ubuntu:18.04
                                         FROM tomcat:8.0-alpine
                                         FROM amazoncorretto:8
                                         FROM httpd:2.4)	           500 Mb
 
 
+*Container, typically consists of*
+1. Dockerfile                                      
+1. Build Container using Dockerfile 
+1. Run the Container
+
+Usual approach in building Container is using Dockerfile as shared below which is very basic Container building Dockerfile structure.
+Building and running that container details can see in below logs.
+
+#+BEGIN_QUOTE
+root@chitla-vm:/tmp/test# *cat Dockerfile*
+
+#+END_QUOTE
+#+BEGIN_QUOTE
+FROM ubuntu:18.04
+
+#+END_QUOTE
+#+BEGIN_QUOTE
+RUN echo “hello Doc..”
+
+#+END_QUOTE
+#+BEGIN_QUOTE
+COPY myApp.sh /usr/local/bin/
+
+#+END_QUOTE
+#+BEGIN_QUOTE
+RUN chmod +x /usr/local/bin/myApp.sh
+
+#+END_QUOTE
+#+BEGIN_QUOTE
+ENTRYPOINT ["sh", "/usr/local/bin/myApp.sh"]
+
+#+END_QUOTE
+#+BEGIN_QUOTE
+root@chitla-vm:/tmp/test# cat myApp.sh
+
+#+END_QUOTE
+#+BEGIN_QUOTE
+echo "Hello, Con.."
+
+#+END_QUOTE
+#+BEGIN_QUOTE
+root@chitla-vm:/tmp/test#
+#+END_QUOTE
 
 
+#+BEGIN_QUOTE
+root@chitla-vm:/tmp/test# docker build --tag my_container . 
+
+#+END_QUOTE
+#+BEGIN_QUOTE
+Sending build context to Docker daemon  3.072kB
+
+#+END_QUOTE
+#+BEGIN_QUOTE
+Step 1/5 : FROM ubuntu:18.04
+
+#+END_QUOTE
+#+BEGIN_QUOTE
+ ---> 6526a1858e5d
+
+#+END_QUOTE
+#+BEGIN_QUOTE
+Step 2/5 : RUN echo “hello Doc..”
+
+#+END_QUOTE
+#+BEGIN_QUOTE
+ ---> Using cache
+
+#+END_QUOTE
+#+BEGIN_QUOTE
+ ---> 84869b447f8c
+
+#+END_QUOTE
+#+BEGIN_QUOTE
+Step 3/5 : COPY myApp.sh /usr/local/bin/
+
+#+END_QUOTE
+#+BEGIN_QUOTE
+ ---> f13a27baadbc
+
+#+END_QUOTE
+#+BEGIN_QUOTE
+Step 4/5 : RUN chmod +x /usr/local/bin/myApp.sh
+
+#+END_QUOTE
+#+BEGIN_QUOTE
+ ---> Running in 177a027cc837
+
+#+END_QUOTE
+#+BEGIN_QUOTE
+Removing intermediate container 177a027cc837
+
+#+END_QUOTE
+#+BEGIN_QUOTE
+ ---> 46c5e664f71c
+
+#+END_QUOTE
+#+BEGIN_QUOTE
+Step 5/5 : ENTRYPOINT ["sh", "/usr/local/bin/myApp.sh"]
+
+#+END_QUOTE
+#+BEGIN_QUOTE
+ ---> Running in 9ee0d27defcf
+
+#+END_QUOTE
+#+BEGIN_QUOTE
+Removing intermediate container 9ee0d27defcf
+
+#+END_QUOTE
+#+BEGIN_QUOTE
+ ---> dbced2101305
+
+#+END_QUOTE
+#+BEGIN_QUOTE
+Successfully built dbced2101305
+
+#+END_QUOTE
+#+BEGIN_QUOTE
+Successfully tagged my_container:latest
+
+#+END_QUOTE
+#+BEGIN_QUOTE
+root@chitla-vm:/tmp/test#
+
+#+END_QUOTE
+
+#+BEGIN_QUOTE
+root@chitla-vm:/tmp/test# *docker run my_container*
+
+#+END_QUOTE
+#+BEGIN_QUOTE
+Hello, Con..
+
+#+END_QUOTE
+#+BEGIN_QUOTE
+root@chitla-vm:/tmp/test#
+#+END_QUOTE
+
+***
