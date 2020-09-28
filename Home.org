@@ -3,6 +3,31 @@
 Dockers is nice technology to explore. I will try to provide all my study and research information in this dockers-blog wiki page. 
 Most of the data in this page I learnt from https://docs.docker.com/ page. 
 
+*How Dockers works?*
+
+Docker takes advantage of several features of the Linux kernel to deliver its functionality.
+
+#+BEGIN_QUOTE
+Namespaces
+
+#+END_QUOTE
+Docker makes use of kernel namespaces to provide the isolated workspace called the container. 
+When you run a container, Docker creates a set of namespaces for that container. 
+These namespaces provide a layer of isolation. Each aspect of a container runs in a separate namespace and its access is limited to that namespace.
+
+#+BEGIN_QUOTE
+
+#+END_QUOTE
+Docker Engine uses the following namespaces on Linux:
+
+1. *PID* namespace for process isolation.
+1. *NET* namespace for managing network interfaces.
+1. *IPC* namespace for managing access to IPC resources.
+1. *MNT* namespace for managing filesystem mount points.
+1. *UTS* namespace for isolating kernel and version identifiers.
+
+[[https://miro.medium.com/max/788/1*R7G3-B16rPo_Xld0FiQBQA.png]]
+
 *Yes, size matters*
 
 I think when it comes to flexibility size matters to some extent. Containers basic sizes understanding table can refer below. 
