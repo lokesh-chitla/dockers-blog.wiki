@@ -58,6 +58,7 @@ Usual approach in building Container is using Dockerfile as shared below which i
 Building and running that container details can see in below logs.
 
 #+BEGIN_QUOTE
+
 root@chitla-vm:/tmp/test# *cat Dockerfile*
 
 #+END_QUOTE
