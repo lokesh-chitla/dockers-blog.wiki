@@ -27,3 +27,43 @@
 10) Pull the image from dockerhub: **sudo docker pull chitla/auto:sampleimage**
 11) Check images pull to local system : **sudo docker images**
 12) Run the pulled image: **sudo docker run -it chitla/auto:sampleimage**
+
+
+# Copy sample script to docker Ubuntu image and setup same to execute:
+
+### Files:-
+
+             > cat Dockerfile 
+
+             FROM ubuntu:latest
+
+             ENV TZ=Indian
+
+             RUN ln -snf /usr/share/zoneinfo/$TZ /etc/localtime && echo $TZ > /etc/timezone
+
+             RUN apt-get update -q && apt-get install -y f3 udev
+
+             COPY test.sh /usr/local/bin/ 
+
+             RUN chmod +x /usr/local/bin/test.sh
+
+             ENTRYPOINT ["sh", "/usr/local/bin/test.sh"]
+
+             
+             > cat test.sh 
+
+             #!/bin/bash
+
+             echo "Hello, Dell"
+             
+### Commands for same:-
+
+             1. sudo docker build --tag testimage2 .
+
+             2. sudo docker images
+
+             3. sudo docker ps -a
+
+             4. sudo docker run testimage2:latest
+  
+
